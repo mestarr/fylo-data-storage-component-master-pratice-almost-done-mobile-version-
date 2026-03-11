@@ -1,0 +1,364 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    position: relative;
+}
+
+/* Header Section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+/* Main Storage Display */
+.storage-display {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInUp 1s ease-out 0.3s both;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Illustration Section */
+.illustration {
+    position: relative;
+    height: 200px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cube1, .cube2, .cube3 {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0.8;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cube1 {
+    left: 20%;
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.cube2 {
+    left: 50%;
+    top: 10%;
+    animation-delay: 1s;
+}
+
+.cube3 {
+    right: 20%;
+    top: 25%;
+    animation-delay: 2s;
+}
+
+.cloud {
+    width: 150px;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: floatCloud 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+}
+
+/* Storage Info Section */
+.storage-info {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.icons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.document1, .folder, .upload {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.document1:hover, .folder:hover, .upload:hover {
+    transform: translateY(-5px) scale(1.1);
+    filter: brightness(0) invert(1) drop-shadow(0 8px 16px rgba(255, 255, 255, 0.5));
+}
+
+/* Storage Text and Progress */
+.storage-text {
+    text-align: center;
+    color: white;
+}
+
+.gb {
+    font-size: 16px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.spam {
+    font-weight: 700;
+    color: #4cd964;
+    font-size: 18px;
+}
+
+/* Progress Bar */
+.storage-bar {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    height: 30px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4cd964, #5ac8fa);
+    border-radius: 15px;
+    width: 81.5%; /* 815GB of 1000GB */
+    position: relative;
+    animation: progressAnimation 2s ease-out;
+    box-shadow: 0 0 20px rgba(76, 217, 100, 0.5);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+.storage-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.gb185 {
+    font-weight: 700;
+    font-size: 24px;
+    color: #4cd964;
+    text-shadow: 0 0 10px rgba(76, 217, 100, 0.5);
+}
+
+.gbleft {
+    font-weight: 400;
+}
+
+.gb0, .gb1000 {
+    opacity: 0.6;
+}
+
+/* Background */
+.bg-desk {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+    object-fit: cover;
+}
+
+/* Footer */
+.attribution {
+    text-align: center;
+    margin-top: 40px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    animation: fadeIn 1s ease-out 1s both;
+}
+
+.hypl {
+    color: #5ac8fa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.hypl:hover {
+    color: #4cd964;
+    text-shadow: 0 0 8px rgba(76, 217, 100, 0.5);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes floatCloud {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+@keyframes progressAnimation {
+    from { width: 0; }
+    to { width: 81.5%; }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .storage-display {
+        padding: 25px;
+    }
+    
+    .storage-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .illustration {
+        height: 150px;
+    }
+    
+    .cube1, .cube2, .cube3 {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .cloud {
+        width: 100px;
+    }
+    
+    .document1, .folder, .upload {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .gb185 {
+        font-size: 20px;
+    }
+    
+    .gb {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .storage-display {
+        padding: 20px;
+    }
+    
+    .icons-container {
+        gap: 15px;
+    }
+    
+    .document1, .folder, .upload {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .storage-stats {
+        font-size: 10px;
+    }
+    
+    .gb185 {
+        font-size: 18px;
+    }
+}
+
+/* Particle effects */
+.storage-display::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(76, 217, 100, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: particleMove 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes particleMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, 20px); }
+}
